@@ -1,0 +1,17 @@
+name: velov
+version: "1.0"
+profile: velov
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+vars:
+  chemin_brut: "../data/raw/*/*.parquet"
+  jours_historique: 3650
+
+models:
+  velov:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

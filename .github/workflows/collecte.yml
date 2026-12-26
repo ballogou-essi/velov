@@ -1,0 +1,31 @@
+name: Collecte et prévision
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"   # toutes les 15 min, hors des heures pleines très chargées
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: velov-collecte
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "False"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: bash scripts/branche_data.sh preparer
+      - run: python collecte.py
+      # publié tout de suite : un échec plus loin ne doit pas perdre l'instantané
+      - run: bash scripts/branche_data.sh publier "collecte"
+      - run: |
+          dbt build --profiles-dir . --vars '{jours_historique: 1}'
+        working-directory: dbt
+      - run: python predict.py
+      - run: bash scripts/branche_data.sh publier "prévision"

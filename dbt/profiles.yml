@@ -1,0 +1,7 @@
+velov:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('VELOV_DB', '../velov.duckdb') }}"
+      threads: 2

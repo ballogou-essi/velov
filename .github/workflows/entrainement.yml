@@ -1,0 +1,28 @@
+name: Entraînement quotidien
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: velov-entrainement
+jobs:
+  entrainement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "False"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: bash scripts/branche_data.sh preparer
+      - run: dbt build --profiles-dir .
+        working-directory: dbt
+      - run: python train.py
+      - run: bash scripts/branche_data.sh publier "modèles"

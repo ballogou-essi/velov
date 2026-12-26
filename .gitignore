@@ -1,0 +1,10 @@
+data/
+data_demo/
+*.duckdb
+*.duckdb.wal
+__pycache__/
+dbt/target/
+dbt/logs/
+logs/
+.streamlit/secrets.toml
+.env
