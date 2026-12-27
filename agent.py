@@ -75,6 +75,8 @@ def bulletin_sans_ia(predictions: pd.DataFrame, zone: str = "") -> str:
 
 
 def repondre(question: str, predictions: pd.DataFrame, cle: str, fournisseur: str = "groq") -> str:
+    if predictions.p_penurie.isna().all():
+        return "Aucun modèle entraîné pour le moment : je ne peux pas encore prévoir les risques."
     url, modele = FOURNISSEURS[fournisseur]
     modele = os.environ.get("LLM_MODEL", modele)
     messages = [{"role": "system", "content": CONSIGNE}, {"role": "user", "content": question}]
