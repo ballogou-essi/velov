@@ -1,35 +1,35 @@
 {
-  "jours_historique": 4.0,
+  "jours_historique": 5.0,
   "penurie": {
     "toutes": {
-      "lignes": 29730,
-      "frequence": 0.17961654894046417,
-      "pr_auc_modele": 0.8911312683488655,
-      "pr_auc_reference": 0.8701930980369054,
-      "brier_modele": 0.04886241154572821
+      "lignes": 38170,
+      "frequence": 0.17191511658370448,
+      "pr_auc_modele": 0.8767895308453241,
+      "pr_auc_reference": 0.8476821951867536,
+      "brier_modele": 0.051847207365189156
     },
     "pas_encore_en_tension": {
-      "lignes": 25540,
-      "frequence": 0.05869224745497259,
-      "pr_auc_modele": 0.38681901376941924,
-      "pr_auc_reference": 0.31728630767667165,
-      "brier_modele": 0.04400864272925225
+      "lignes": 33325,
+      "frequence": 0.06481620405101275,
+      "pr_auc_modele": 0.4311729012131815,
+      "pr_auc_reference": 0.31021835376735485,
+      "brier_modele": 0.04734366403996029
     }
   },
   "saturation": {
     "toutes": {
-      "lignes": 29730,
-      "frequence": 0.12307433568785739,
-      "pr_auc_modele": 0.8731705966611315,
-      "pr_auc_reference": 0.8499595405119027,
-      "brier_modele": 0.036635364117862924
+      "lignes": 38170,
+      "frequence": 0.11173696620382499,
+      "pr_auc_modele": 0.8431976022050628,
+      "pr_auc_reference": 0.8059151571378901,
+      "brier_modele": 0.03708880704118632
     },
     "pas_encore_en_tension": {
-      "lignes": 26990,
-      "frequence": 0.04271952575027788,
-      "pr_auc_modele": 0.3950481613305875,
-      "pr_auc_reference": 0.3219039598212067,
-      "brier_modele": 0.03186745845316236
+      "lignes": 35249,
+      "frequence": 0.04717864336576924,
+      "pr_auc_modele": 0.47980284947231977,
+      "pr_auc_reference": 0.34658360293313417,
+      "brier_modele": 0.03190149143045442
     }
   }
 }
